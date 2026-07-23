@@ -1,0 +1,51 @@
+# Dataset pihak ketiga
+data/
+datasets/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+
+# Output lokal
+outputs/
+figures/
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache dan build
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Konfigurasi lokal
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
