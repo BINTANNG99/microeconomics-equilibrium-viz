@@ -1,0 +1,49 @@
+name: Notebook syntax check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-notebook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate notebook code cells
+        run: |
+          python - <<'PY'
+          import ast
+          import json
+          from pathlib import Path
+
+          notebook_path = Path("equilibrium_analysis.ipynb")
+          notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+
+          failures = []
+          for index, cell in enumerate(notebook.get("cells", []), start=1):
+              if cell.get("cell_type") != "code":
+                  continue
+              source = "".join(cell.get("source", []))
+              try:
+                  ast.parse(source, filename=f"{notebook_path}:cell-{index}")
+              except SyntaxError as exc:
+                  failures.append(
+                      f"Cell {index}, line {exc.lineno}: {exc.msg}"
+                  )
+
+          if failures:
+              raise SystemExit(
+                  "Notebook syntax validation failed:\n- "
+                  + "\n- ".join(failures)
+              )
+
+          print("All notebook code cells contain valid Python syntax.")
+          PY
