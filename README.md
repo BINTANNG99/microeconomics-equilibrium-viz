@@ -88,3 +88,10 @@ Hasil efisiensi pada notebook berlaku dalam kerangka pasar kompetitif sederhana.
 
 ## Lisensi
 NONE
+## Merged experiments
+
+Related experiments from earlier repositories were consolidated here. Each is preserved with its full commit history on its own branch:
+
+- [`merged/economic-modeling-python`](https://github.com/BINTANNG99/microeconomics-equilibrium-viz/tree/merged/economic-modeling-python), formerly `BINTANNG99/economic-modeling-python`
+- [`merged/microeconomics-equilibrium-analysis`](https://github.com/BINTANNG99/microeconomics-equilibrium-viz/tree/merged/microeconomics-equilibrium-analysis), formerly `BINTANNG99/microeconomics-equilibrium-analysis`
+- [`merged/perfect-competition-simulation`](https://github.com/BINTANNG99/microeconomics-equilibrium-viz/tree/merged/perfect-competition-simulation), formerly `BINTANNG99/perfect-competition-simulation`
